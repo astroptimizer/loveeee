@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para o Meu Amor ❤️</title>
+    <style>
+        /* Estilos Gerais (Dark Mode & Cyber Romantic) */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #0b0c10;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 40px 0;
+        }
+
+        /* Container Principal 'Glassmorphism' */
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 35px;
+            max-width: 550px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 8px 32px 0 rgba(231, 60, 126, 0.2);
+        }
+
+        /* --- CONTROLE DA MÚSICA --- */
+        .audio-control {
+            margin-bottom: 20px;
+        }
+        .btn-music {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        .btn-music:hover {
+            background: #e73c7e;
+            box-shadow: 0 0 10px rgba(231, 60, 126, 0.5);
+        }
+
+        /* --- SEÇÃO DE FOTOS SEM BORDAS ESCURAS --- */
+        .photo-gallery {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .photo-frame {
+            width: 140px;
+            height: 140px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 15px rgba(231, 60, 126, 0.3);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .photo-frame:hover {
+            transform: scale(1.05);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+            object-position: center;
+        }
+
+        /* --- TEXTOS --- */
+        h1 {
+            font-size: 2.4rem;
+            color: #e73c7e;
+            margin: 10px 0;
+            text-shadow: 0 0 10px rgba(231, 60, 126, 0.4);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            font-style: italic;
+            margin-bottom: 25px;
+        }
+
+        p {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #ccc;
+        }
+
+        /* --- CONTADOR DE TEMPO --- */
+        .contador-titulo {
+            font-size: 1.1rem;
+            color: #e73c7e;
+            margin-top: 25px;
+            font-weight: bold;
+        }
+
+        #contador {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 15px 0 25px 0;
+        }
+
+        .tempo-unidade {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 8px 12px;
+            border-radius: 10px;
+            min-width: 55px;
+        }
+
+        .tempo-valor {
+            font-size: 1.6rem;
+            font-weight: bold;
+            display: block;
+            color: #fff;
+        }
+
+        .tempo-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            opacity: 0.7;
+        }
+
+        /* --- LINHA DO TEMPO REFORMULADA --- */
+        .timeline-titulo {
+            font-size: 1.4rem;
+            color: #e73c7e;
+            margin-top: 40px;
+            margin-bottom: 25px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 8px rgba(231, 60, 126, 0.4);
+        }
+
+        .timeline-container {
+            position: relative;
+            padding: 10px 0;
+            margin: 0 auto;
+        }
+
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 3px;
+            background: linear-gradient(to bottom, #e73c7e, #ee7752);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1.5px;
+            border-radius: 10px;
+        }
+
+        .timeline-block {
+            position: relative;
+            margin-bottom: 40px;
+            width: 100%;
+            display: flex;
+        }
+
+        .block-left { justify-content: flex-start; text-align: right; }
+        .block-right { justify-content: flex-end; text-align: left; }
+
+        .timeline-content {
+            width: 44%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-block:hover .timeline-content {
+            background: rgba(231, 60, 126, 0.08);
+            border-color: rgba(231, 60, 126, 0.4);
+            transform: scale(1.02);
+        }
+
+        .timeline-date {
+            font-weight: bold;
+            color: #e73c7e;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .timeline-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .timeline-text {
+            font-size: 0.95rem;
+            color: #ddd;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            width: 26px;
+            height: 26px;
+            background: #0b0c10;
+            border: 3px solid #e73c7e;
+            border-radius: 50%;
+            left: 50%;
+            top: 15px;
+            margin-left: -13px;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            box-shadow: 0 0 10px rgba(231, 60, 126, 0.6);
+        }
+
+        @media (max-width: 600px) {
+            .timeline-container::after { left: 20px; }
+            .timeline-block { justify-content: flex-end; text-align: left; }
+            .timeline-content { width: 80%; }
+            .timeline-dot { left: 20px; margin-left: -13px; }
+            .block-left { text-align: left; }
+        }
+
+        /* --- BOTÕES INTERATIVOS --- */
+        .btn-group {
+            position: relative;
+            height: 70px;
+            margin-top: 45px;
+        }
+
+        .btn {
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            position: absolute;
+            transition: all 0.3s ease;
+        }
+
+        #btnSim {
+            background: linear-gradient(45deg, #ee7752, #e73c7e);
+            color: white;
+            left: calc(50% - 110px);
+            box-shadow: 0 4px 15px rgba(231, 60, 126, 0.4);
+        }
+
+        #btnSim:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 20px rgba(231, 60, 126, 0.8);
+        }
+
+        #btnNao {
+            background-color: #444;
+            color: white;
+            right: calc(50% - 110px);
+        }
+
+        .hidden { display: none !important; }
+
+        /* --- MELHORIAS NA TELA DE SUCESSO --- */
+        #tela-sucesso h2 {
+            color: #23d5ab;
+            font-size: 2.2rem;
+            margin-top: 15px;
+            text-shadow: 0 0 15px rgba(35, 213, 171, 0.6);
+        }
+        .sucesso-mensagem {
+            font-size: 1.15rem;
+            color: #fff;
+            margin: 15px 0;
+            font-weight: 500;
+        }
+        .decoracao-coracao {
+            font-size: 3rem;
+            margin: 10px 0;
+            animation: pulsar 1.2s infinite ease-in-out;
+        }
+
+        @keyframes pulsar {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="musicaFundo" src="musica.mp3" loop autoplay></audio>
+
+    <div class="card" id="conteudo-principal">
+        
+        <div class="audio-control">
+            <button class="btn-music" id="btnAudio" onclick="alternarAudio()">Pausar música ⏸️</button>
+        </div>
+
+        <div class="photo-gallery">
+            <div class="photo-frame"><img src="foto1.jpg" alt="Foto 1"></div>
+            <div class="photo-frame"><img src="foto2.jpg" alt="Foto 2"></div>
+        </div>
+
+        <h1>Para a Minha Garota</h1>
+        <p class="subtitle">A menina por quem eu me apaixonei e me apaixono todos os dias de novo. ❤️</p>
+        
+        <div class="contador-titulo">Estamos colecionando sorrisos há:</div>
+        <div id="contador">
+            <div class="tempo-unidade"><span class="tempo-valor" id="dias">0</span><span class="tempo-label">Dias</span></div>
+            <div class="tempo-unidade"><span class="tempo-valor" id="horas">0</span><span class="tempo-label">Horas</span></div>
+            <div class="tempo-unidade"><span class="tempo-valor" id="minutos">0</span><span class="tempo-label">Min</span></div>
+            <div class="tempo-unidade"><span class="tempo-valor" id="segundos">0</span><span class="tempo-label">Seg</span></div>
+        </div>
+
+        <div class="timeline-titulo">Nossa Trajetória ✨</div>
+        <div class="timeline-container">
+            
+            <div class="timeline-block block-left">
+                <div class="timeline-dot">❤️</div>
+                <div class="timeline-content">
+                    <span class="timeline-date">08 de Maio</span>
+                    <img src="foto3.jpg" class="timeline-img" alt="Início de tudo">
+                    <p class="timeline-text">O início de tudo! Cruzar o seu caminho foi o maior acerto do destino. O dia em que conheci a garota que transformaria a minha vida inteira e roubaria meu coração de vez.</p>
+                </div>
+            </div>
+
+            <div class="timeline-block block-right">
+                <div class="timeline-dot">💍</div>
+                <div class="timeline-content">
+                    <span class="timeline-date">O Pedido 💖</span>
+                    <img src="foto4.jpg" class="timeline-img" alt="Pedido oficial">
+                    <p class="timeline-text">Nosso pedido oficial de namoro! O momento exato em que decidimos caminhar lado a lado e eu prometi a mim mesmo te amar, te cuidar e me apaixonar por você todas as manhãs.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <p style="margin-top: 40px; font-weight: bold;">Diz aí, aceita continuar sendo a razão do meu sorriso por muito, muito tempo?</p>
+        
+        <div class="btn-group">
+            <button class="btn" id="btnSim" onclick="aceitou()">SIM! 😍</button>
+            <button class="btn" id="btnNao" onmouseover="fuga()" onclick="fuga()">Não 😢</button>
+        </div>
+    </div>
+
+    <div class="card hidden" id="tela-sucesso">
+        <div class="photo-gallery">
+            <div class="photo-frame"><img src="foto5.jpg" alt="Foto Final 1"></div>
+            <div class="photo-frame"><img src="foto6.jpg" alt="Foto Final 2"></div>
+        </div>
+        <div class="decoracao-coracao">❤️</div>
+        <h2>AEEE! Eu já sabia! 🥰</h2>
+        <p class="sucesso-mensagem">O meu coração fez a escolha certa e ela sempre foi você.</p>
+        <p>E nem adianta tentar fugir com o botão, porque o nosso destino está traçado lado a lado! Te amo daqui até o infinito! 🚀💫</p>
+    </div>
+
+    <script>
+        // --- CONTADOR DE TEMPO ---
+        // CONFIGURADO EXATAMENTE PARA 08 DE MAIO DE 2026
+        const dataInicio = new Date(2026, 4, 8, 0, 0, 0); 
+
+        function atualizarContador() {
+            const agora = new Date();
+            const diferenca = agora - dataInicio;
+
+            const msPorSegundo = 1000;
+            const msPorMinuto = msPorSegundo * 60;
+            const msPorHora = msPorMinuto * 60;
+            const msPorDia = msPorHora * 24;
+
+            const dias = Math.floor(diferenca / msPorDia);
+            const horas = Math.floor((diferenca % msPorDia) / msPorHora);
+            const minutes = Math.floor((diferenca % msPorHora) / msPorMinuto);
+            const segundos = Math.floor((diferenca % msPorMinuto) / msPorSegundo);
+
+            document.getElementById('dias').innerText = dias;
+            document.getElementById('horas').innerText = horas;
+            document.getElementById('minutos').innerText = minutes;
+            document.getElementById('segundos').innerText = segundos;
+        }
+        setInterval(atualizarContador, 1000);
+        atualizarContador();
+
+        // --- SISTEMA DE ÁUDIO COM REPRODUÇÃO AUTOMÁTICA EM 0:54 ---
+        const audio = document.getElementById('musicaFundo');
+        const btn = document.getElementById('btnAudio');
+        let primeiraVez = true;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            audio.currentTime = 54;
+            primeiraVez = false;
+            
+            audio.play().catch(error => {
+                console.log("Autoplay bloqueado. Aguardando clique.");
+                btn.innerText = "Soltar a trilha sonora 🎵";
+            });
+        });
+
+        window.addEventListener('click', () => {
+            if (audio.paused && btn.innerText === "Soltar a trilha sonora 🎵") {
+                if (primeiraVez) {
+                    audio.currentTime = 54;
+                    primeiraVez = false;
+                }
+                audio.play();
+                btn.innerText = "Pausar música ⏸️";
+            }
+        }, { once: true });
+
+        function alternarAudio() {
+            if (audio.paused) {
+                audio.play();
+                btn.innerText = "Pausar música ⏸️";
+            } else {
+                audio.pause();
+                btn.innerText = "Soltar a trilha sonora 🎵";
+            }
+        }
+
+        // --- LÓGICA DO BOTÃO FUGIR ---
+        function fuga() {
+            const btnNao = document.getElementById('btnNao');
+            const larguraJanela = window.innerWidth - 150;
+            const alturaJanela = window.innerHeight - 150;
+            
+            const novoX = Math.random() * larguraJanela;
+            const novoY = Math.random() * alturaJanela;
+            
+            btnNao.style.position = 'fixed';
+            btnNao.style.left = novoX + 'px';
+            btnNao.style.top = novoY + 'px';
+            btnNao.style.zIndex = 1000;
+        }
+
+        // --- LÓGICA DO BOTÃO SIM ---
+        function aceitou() {
+            document.getElementById('conteudo-principal').classList.add('hidden');
+            document.getElementById('tela-sucesso').classList.remove('hidden');
+            
+            const btnNao = document.getElementById('btnNao');
+            if(btnNao.style.position === 'fixed') {
+                btnNao.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
